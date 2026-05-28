@@ -1,0 +1,31 @@
+using AutoTallerManager.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace AutoTallerManager.Infrastructure.Persistence.Configurations;
+
+public class OrdenServicioConfiguration : IEntityTypeConfiguration<OrdenServicio>
+{
+    public void Configure(EntityTypeBuilder<OrdenServicio> builder)
+    {
+        builder.HasKey(o => o.Id);
+        builder.Property(o => o.Observaciones).HasMaxLength(500);
+        builder.Property(o => o.TipoServicio).IsRequired();
+        builder.Property(o => o.Estado).IsRequired();
+
+        builder.HasOne(o => o.Mecanico)
+               .WithMany(u => u.OrdenesAsignadas)
+               .HasForeignKey(o => o.MecanicoId)
+               .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasMany(o => o.Detalles)
+               .WithOne(d => d.OrdenServicio)
+               .HasForeignKey(d => d.OrdenServicioId)
+               .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasOne(o => o.Factura)
+               .WithOne(f => f.OrdenServicio)
+               .HasForeignKey<Factura>(f => f.OrdenServicioId)
+               .OnDelete(DeleteBehavior.Restrict);
+    }
+}
