@@ -1,0 +1,19 @@
+## Carpetas de compilación e intermedias de .NET
+bin/
+obj/
+
+## Archivos de usuario y configuraciones de IDEs
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+## Secretos y configuraciones locales (¡Importante no subirlos!)
+appsettings.Development.json
+*.local.json
+
+## Logs y temporales
+*.log
+.ncrunch/
+crunch_*.itest
